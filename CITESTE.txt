@@ -1,0 +1,11 @@
+Pitch Edition 2026 - proiect Android (WebView)
+
+Varianta 1: GitHub (fara instalari)
+1. Creeaza un repository nou pe GitHub si incarca tot continutul acestui folder.
+2. Mergi la Actions > Build APK > Run workflow.
+3. Cand se termina, descarca din Artifacts fisierul PitchEdition-apk (contine app-debug.apk) si instaleaza-l pe telefon.
+
+Varianta 2: Android Studio
+Deschide folderul, apoi Build > Build APK(s). Fisierul apare in app/build/outputs/apk/debug/.
+
+Jocul este in app/src/main/assets/index.html.
