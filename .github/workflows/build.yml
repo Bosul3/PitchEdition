@@ -2,6 +2,8 @@ name: Build APK
 on:
   push:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -12,7 +14,15 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
       - run: gradle assembleDebug --no-daemon
+      - run: cp app/build/outputs/apk/debug/app-debug.apk PitchEdition-2026.apk
       - uses: actions/upload-artifact@v4
         with:
           name: PitchEdition-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: PitchEdition-2026.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Pitch Edition 2026 (APK)
+          body: Descarcă PitchEdition-2026.apk și instalează-l pe telefon.
+          files: PitchEdition-2026.apk
+          make_latest: true
